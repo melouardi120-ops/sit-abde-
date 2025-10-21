@@ -1,0 +1,532 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Artisan Peinture & Décor — Des finitions parfaites</title>
+  <meta name="description" content="Peinture intérieure & extérieure • Gypse B13 • Revêtements de sol — Demandez un devis pour vos travaux de finition." />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+  :root{
+    --bg:#ffffff;
+    --muted:#f5f5f5;
+    --text:#222;
+    --accent:#c9a874;
+    --accent-dark:#b28f56;
+    --card-shadow: 0 6px 18px rgba(34,34,34,0.06);
+    --card-shadow-strong: 0 40px 80px rgba(20,20,20,0.12);
+    --gap:48px;
+    --container:1200px;
+    font-size:16px;
+    --radius:10px;
+  }
+
+  *{box-sizing:border-box}
+  html,body{height:100%}
+  body{
+    margin:0;
+    font-family:"Poppins",system-ui,Segoe UI,Roboto,"Helvetica Neue",Arial;
+    color:var(--text);
+    background:var(--bg);
+    -webkit-font-smoothing:antialiased;
+    -moz-osx-font-smoothing:grayscale;
+    line-height:1.6;
+  }
+
+  .container{max-width:var(--container);margin:0 auto;padding:0 24px}
+
+  .site-header{
+    position:fixed;top:0;left:0;right:0;background:rgba(255,255,255,0.98);backdrop-filter:saturate(120%) blur(4px);
+    border-bottom:1px solid #eee;z-index:40;
+  }
+  .header-inner{display:flex;align-items:center;justify-content:space-between;padding:12px 0}
+  .logo{display:flex;align-items:center;gap:12px;padding:6px;border-radius:8px}
+  .logo img{
+    height:88px;
+    width:auto;
+    display:block;
+    object-fit:contain;
+  }
+  .logo-text{font-weight:600;font-size:18px;margin-left:6px}
+
+  .main-nav a{margin-left:18px;color:var(--text);text-decoration:none}
+  .main-nav .btn{margin-left:22px}
+
+  /* Buttons */
+  .btn, .btn-outline{
+    display:inline-block;padding:12px 18px;border-radius:8px;text-decoration:none;font-weight:600;
+    transition:all .18s ease;
+  }
+  .btn{background:#fff;border:1px solid #ddd;color:var(--text)}
+  .btn.primary{background:var(--accent);color:#fff;border-color:var(--accent)}
+  .btn:hover{transform:translateY(-3px)}
+  .btn.primary:hover{background:var(--accent-dark)}
+
+  /* Hero (rotator background) */
+  .hero{
+    height:84vh;
+    min-height:520px;
+    display:flex;
+    align-items:center;
+    padding-top:130px;
+    position:relative;
+    color:#fff;
+    overflow:hidden;
+  }
+  .hero-rotator{
+    position:absolute;inset:0;background-size:cover;background-position:center;transition:opacity .6s ease;z-index:0;filter:contrast(.95) saturate(.95);
+  }
+  .hero-rotator.fade-out{opacity:0}
+  .hero-rotator.fade-in{opacity:1}
+  .hero-overlay{position:absolute;inset:0;background:linear-gradient(180deg, rgba(0,0,0,0.28), rgba(0,0,0,0.22));z-index:1;}
+
+  .hero-content{position:relative;z-index:2;max-width:920px;padding:48px}
+  .hero h1{font-size:40px;margin:0 0 12px;line-height:1.05}
+  .lead{opacity:0.95;margin-bottom:22px;color:#fff}
+
+  /* Sections */
+  .section{padding:80px 0}
+  .section-light{background:var(--muted)}
+  .section h2{margin-bottom:28px;font-size:28px}
+
+  /* Gallery */
+  .gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+  .gallery-item{overflow:hidden;border-radius:8px;position:relative}
+  .gallery-item img{display:block;width:100%;height:220px;object-fit:cover;transition:transform .35s ease}
+  .gallery-item:hover img{transform:scale(1.06)}
+  .gallery-item figcaption{position:absolute;left:8px;bottom:8px;padding:6px 10px;background:rgba(0,0,0,0.5);color:#fff;border-radius:6px;font-size:14px}
+
+  /* Features/testimonials/contact/footer */
+  .features{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:18px}
+  .feature{background:#fff;padding:18px;border-radius:10px;box-shadow:var(--card-shadow);text-align:center;font-weight:600}
+  .testimonials{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  .testimonial{background:#fff;padding:18px;border-radius:10px;box-shadow:var(--card-shadow)}
+  .contact-grid{display:grid;grid-template-columns:2fr 1fr;gap:28px;align-items:start}
+  .contact-form label{display:block;margin-bottom:12px;font-size:14px}
+  .contact-form input,.contact-form select,.contact-form textarea{width:100%;padding:12px;border-radius:8px;border:1px solid #ddd;margin-top:6px;font-size:15px}
+  .form-actions{display:flex;gap:12px;align-items:center;margin-top:6px}
+  .site-footer{background:#111;color:#fff;padding:22px 0;margin-top:36px}
+  .footer-inner{display:flex;justify-content:space-between;align-items:center}
+
+  /* ===== NOS SERVICES: stacked cards with subtle tilt (v20 behavior) ===== */
+
+  .services-hero {
+    text-align:center!!!!kkl           ;
+    padding:20px 0 8px;
+  }
+  .services-hero .big-title {
+    font-weight:800;
+    font-size:48px;
+    line-height:1;
+    margin:0;
+    letter-spacing:0.5px;
+    color:#222;
+  }
+
+  .stacked-wrapper {
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:40px 0 36px;
+  }
+
+  .stacked {
+    width:920px;
+    height:320px;
+    position:relative;
+    perspective:1200px;
+    margin:0 auto;
+  }
+
+  .stack-card {
+    position:absolute;
+    top:28px;
+    left:50%;
+    width:320px;
+    height:260px;
+    border-radius:22px;
+    background:#fff;
+    box-shadow:0 40px 80px rgba(20,20,20,0.12);
+    transition:box-shadow .35s, z-index .01s;
+    overflow:hidden;
+    transform-origin:center center;
+    backface-visibility:hidden;
+    will-change:transform;
+    cursor:pointer;
+  }
+
+  .card-1{
+    z-index:10;
+    transform: translateX(-360px) rotateZ(-12deg) rotateY(12deg) translateY(10px) scale(0.96);
+  }
+  .card-2{
+    z-index:20;
+    transform: translateX(-80px) rotateZ(-6deg) rotateY(8deg) translateY(0px) scale(0.99);
+  }
+  .card-3{
+    z-index:30;
+    transform: translateX(200px) rotateZ(4deg) rotateY(-6deg) translateY(-6px) scale(1);
+  }
+
+  .stack-card .inner {
+    position:absolute;
+    inset:0;
+    border-radius:inherit;
+    overflow:hidden;
+    transform: rotateX(0deg) rotateY(0deg) translateZ(0px) scale(1);
+    transition:transform .45s cubic-bezier(.2,.8,.2,1);
+    will-change:transform;
+    background:#fff;
+  }
+
+  .inner .img-wrap{
+    position:absolute;
+    inset:0;
+    z-index:0;
+  }
+  .inner .img-wrap img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    display:block;
+    border-radius:inherit;
+    transform:scale(1);
+    transition:transform .45s ease;
+    will-change:transform;
+  }
+
+  .inner .overlay {
+    position:absolute;
+    left:18px;
+    bottom:16px;
+    z-index:2;
+    color:#fff;
+    text-shadow:0 6px 18px rgba(0,0,0,0.5);
+    font-weight:700;
+    font-size:18px;
+    pointer-events:none;
+  }
+
+  .stack-card:hover{
+    z-index:60;
+    box-shadow:0 80px 120px rgba(20,20,20,0.16);
+  }
+  .stack-card:hover .inner .img-wrap img{
+    transform:scale(1.06);
+  }
+
+  .stack-card .decor {
+    position:absolute;
+    right:-50px;
+    bottom:-40px;
+    width:160px;
+    height:160px;
+    background:linear-gradient(135deg, rgba(201,168,116,0.06), rgba(24,59,255,0.04));
+    border-radius:26px;
+    transform:rotate(18deg);
+    pointer-events:none;
+    z-index:1;
+  }
+
+  @media (max-width:1000px){
+    .stacked { width:100%; height:auto; padding:0 12px; }
+    .stack-card { position:relative; transform:none!important; margin:18px auto; width:calc(100% - 40px); height:240px; }
+    .card-1, .card-2, .card-3 { left:50%; transform:none!important; z-index:auto; }
+  }
+
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="logo">
+       <img src="C:\Users\33608\Documents\WhatsApp Image 2025-10-19 à 15.42.42_4b738f5c.jpg" alt="Logo" style="width: 200px; height: auto;">
+        <div class="logo-text">Artisan Peinture & Décor</div>
+      </div>
+      <nav class="main-nav" aria-label="Menu principal">
+        <a href="#home">Accueil</a>
+        <a href="#services">Services</a>
+        <a href="#realisations">Réalisations</a>
+        <a href="#about">À propos</a>
+        <a href="#contact">Contact</a>
+        <a class="btn primary" href="#contact">Demander un devis</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="home" style="margin-top:140px">
+    <!-- Hero (unchanged) -->
+    <section class="hero" aria-label="Hero">
+      <div id="hero-rotator" class="hero-rotator" role="img" aria-hidden="true"></div>
+      <div class="hero-overlay" aria-hidden="true"></div>
+
+      <div class="container hero-content">
+        <h1>Des finitions parfaites, du sol au plafond.</h1>
+        <p class="lead">Peinture intérieure & extérieure • Gypse B13 • Revêtement de sol</p>
+        <div class="hero-ctas">
+          <a class="btn" href="#services">Nos services</a>
+          <a class="btn primary" href="#contact">Demander un devis</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== REPLACED: Nos services with stacked cards + tilt JS (v20) ===== -->
+    <section id="services" class="section">
+      <div class="container">
+        <div class="services-hero" aria-hidden="true">
+          <h2 class="big-title">NOS SERVICES</h2>
+        </div>
+
+        <div class="stacked-wrapper">
+          <div class="stacked" role="list" aria-label="Cartes services">
+            <article class="stack-card card-1" role="listitem" tabindex="0" aria-label="Gypse (B13)">
+              <div class="inner">
+                <div class="img-wrap"><img src="C:\Users\33608\Desktop\ba13-19-1.jpg" alt="Gypse projet"></div>
+                <div class="overlay">Gypse (B13)</div>
+              </div>
+              <div class="decor" aria-hidden="true"></div>
+            </article>
+
+            <article class="stack-card card-2" role="listitem" tabindex="0" aria-label="Peinture">
+              <div class="inner">
+                <div class="img-wrap"><img src="C:\Users\33608\Desktop\fabriquer-peinture-maison.jpg" alt="Peinture projet"></div>
+                <div class="overlay">Peinture</div>
+              </div>
+              <div class="decor" aria-hidden="true"></div>
+            </article>
+
+            <article class="stack-card card-3" role="listitem" tabindex="0" aria-label="Revêtements de sol">
+              <div class="inner">
+                <div class="img-wrap"><img src="C:\Users\33608\Desktop\sol-vinyle-pvc-batons-rompus-decor-chene-ennis-65x120.jpg" alt="Revêtements de sol projet"></div>
+                <div class="overlay">Revêtements de sol</div>
+              </div>
+              <div class="decor" aria-hidden="true"></div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- ===== END services ===== -->
+
+    <!-- Réalisations (unchanged) -->
+    <section id="realisations" class="section section-light">
+      <div class="container">
+        <h2>Réalisations — avant / après</h2>
+        <div class="gallery">
+          <figure class="gallery-item">
+            <img src="C:\Users\33608\Desktop\salon.jpg" alt="Projet 1">
+            <figcaption>Appartement — Salon (Avant / Après)</figcaption>
+          </figure>
+          <figure class="gallery-item">
+            <img src="c:\Users\33608\Desktop\tollens-totem-melodie_medium.jpg" alt="Projet 2">
+            <figcaption>Plafond décoratif — B13</figcaption>
+          </figure>
+          <figure class="gallery-item">
+            <img src="C:\Users\33608\Desktop\images.jpeg" alt="Projet 3">
+            <figcaption>Pose de parquet — Chambre</figcaption>
+          </figure>
+        </div>
+        <div class="center" style="text-align:center;margin-top:18px">
+          <a class="btn" href="#">Voir plus de projets</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Remaining content unchanged -->
+    <section class="section">
+      <div class="container">
+        <h2>Pourquoi nous choisir</h2>
+        <div class="features">
+          <div class="feature">✓ Expérience & savoir‑faire</div>
+          <div class="feature">✓ Matériaux de qualité</div>
+          <div class="feature">✓ Respect des délais</div>
+          <div class="feature">✓ Garantie satisfaction</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-light">
+      <div class="container">
+        <h2>Témoignages</h2>
+        <div class="testimonials">
+          <blockquote class="testimonial">
+            <p>Travail soigné, ponctuel et très professionnel. Je recommande !</p>
+            <footer>— Marie L., ★★★★★</footer>
+          </blockquote>
+          <blockquote class="testimonial">
+            <p>Finitions impeccables et équipe sympathique.</p>
+            <footer>— Karim D., ★★★★★</footer>
+          </blockquote>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="section contact-section">
+      <div class="container contact-grid">
+        <div class="contact-form-wrapper">
+          <h2>Contact / Demande de devis</h2>
+          <form class="contact-form" action="#" method="post" novalidate>
+            <label>Nom complet
+              <input type="text" name="name" required placeholder="Ex : Jean Dupont"></label>
+            <label>Téléphone
+              <input type="tel" name="phone" required placeholder="+33 6 12 34 56 78"></label>
+            <label>Email
+              <input type="email" name="email" required placeholder="votre@mail.com"></label>
+            <label>Type de service
+              <select name="service">
+                <option>Peinture</option>
+                <option>Gypse (B13)</option>
+                <option>Revêtement de sol</option>
+                <option>Autre</option>
+              </select></label>
+            <label>Message
+              <textarea name="message" rows="4" placeholder="Décrivez votre projet"></textarea></label>
+            <div class="form-actions">
+              <button class="btn primary" type="submit">Envoyer</button>
+              <a class="btn-outline" href="https://wa.me/33783370405" target="_blank" rel="noopener">WhatsApp</a>
+            </div>
+          </form>
+        </div>
+
+        <aside class="contact-info">
+          <h3>Coordonnées</h3>
+          <p>Artisan Peinture & Décor<br>Adresse exemple, 75000 Paris</p>
+          <p>Téléphone : <a href="tel:+33 7 83 37 04 05">+33 7 83 37 04 05</a><br>Email : <a href="mailto:contact@artisanpeinture.fr">contact@artisanpeinture.fr</a></p>
+          <p>Horaires : Lun‑Ven 8:00–18:00</p>
+
+          <h4>Localisation</h4>
+          <div class="map">
+            <iframe src="https://www.google.com/maps/embed?pb=!1m18" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Carte" width="100%" height="180"></iframe>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>© <span id="year"></span> Artisan Peinture et  Décor — Tous droits réservés</div>
+      <div class="socials">
+        <a href="#" aria-label="Facebook" style="color:#0e0505;margin-left:8px;text-decoration:none">FB</a>
+        <a href="#" aria-label="Instagram" style="color:#fff;margin-left:8px;text-decoration:none">IG</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // footer year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // HERO ROTATOR JS (unchanged)
+    (function(){
+      const images = [
+     'https://i.postimg.cc/LszJt793/peinture-interieure.webp',
+     'https://i.postimg.cc/QMtXtyB8/7c7b6c-d13823b0f7744491864d3a2386dcc919-mv2.avif' ,
+       'https://i.postimg.cc/xTNktqgq/Gemini-Generated-Image-bsh13fbsh13fbsh1.png'
+      ];
+      const rot = document.getElementById('hero-rotator');
+      if (!rot) return;
+      let idx = 0;
+      images.forEach(s => { const i = new Image(); i.src = s; });
+      rot.style.backgroundImage = `url("${images[idx]}")`;
+      rot.classList.add('fade-in');
+      setInterval(() => {
+        rot.classList.remove('fade-in');
+        rot.classList.add('fade-out');
+        setTimeout(() => {
+          idx = (idx + 1) % images.length;
+          rot.style.backgroundImage = `url("${images[idx]}")`;
+          rot.classList.remove('fade-out');
+          rot.classList.add('fade-in');
+        }, 350);
+      }, 5000);
+    })();
+
+    // v20-style smooth tilt for stacked cards (subtle, only the inner element moves)
+    (function(){
+      const maxTilt = 8; // degrees
+      const maxTranslateZ = 18; // px
+      const scaleOnHover = 1.03;
+      const cards = document.querySelectorAll('.stack-card');
+
+      cards.forEach(card => {
+        const inner = card.querySelector('.inner');
+        let rect = null;
+        let mouseX = 0, mouseY = 0;
+        let currentX = 0, currentY = 0, currentZ = 0, currentScale = 1;
+        let rafId = null;
+        let hovering = false;
+
+        function updateRect() { rect = card.getBoundingClientRect(); }
+
+        function onEnter(e) {
+          updateRect();
+          hovering = true;
+          card.style.zIndex = 60;
+          card.style.boxShadow = '0 80px 120px rgba(20,20,20,0.16)';
+          if (!rafId) rafId = requestAnimationFrame(loop);
+        }
+
+        function onMove(e) {
+          if (!rect) updateRect();
+          const x = e.clientX - rect.left;
+          const y = e.clientY - rect.top;
+          mouseX = (x/rect.width - 0.5) * 2; // -1..1
+          mouseY = (y/rect.height - 0.5) * 2; // -1..1
+        }
+
+        function onLeave() {
+          hovering = false;
+          mouseX = 0; mouseY = 0;
+          if (!rafId) rafId = requestAnimationFrame(loop);
+          setTimeout(() => {
+            if (!hovering) {
+              card.style.zIndex = '';
+              card.style.boxShadow = '';
+            }
+          }, 260);
+        }
+
+        function lerp(start, end, amt) { return start + (end - start) * amt; }
+
+        function loop() {
+          const targetRotY = -mouseX * maxTilt;
+          const targetRotX = mouseY * maxTilt;
+          const targetZ = Math.abs(mouseX) * maxTranslateZ;
+          const targetScale = hovering ? scaleOnHover : 1;
+
+          currentX = lerp(currentX, targetRotX, 0.14);
+          currentY = lerp(currentY, targetRotY, 0.14);
+          currentZ = lerp(currentZ, targetZ, 0.12);
+          currentScale = lerp(currentScale, targetScale, 0.12);
+
+          inner.style.transform = `perspective(800px) translateZ(${currentZ}px) rotateX(${currentX}deg) rotateY(${currentY}deg) scale(${currentScale})`;
+
+          if (Math.abs(currentX - targetRotX) > 0.01 ||
+              Math.abs(currentY - targetRotY) > 0.01 ||
+              Math.abs(currentZ - targetZ) > 0.5 ||
+              Math.abs(currentScale - targetScale) > 0.001) {
+            rafId = requestAnimationFrame(loop);
+          } else {
+            cancelAnimationFrame(rafId);
+            rafId = null;
+            if (!hovering) inner.style.transform = '';
+          }
+        }
+
+        card.addEventListener('mouseenter', onEnter, {passive:true});
+        card.addEventListener('mousemove', onMove, {passive:true});
+        card.addEventListener('mouseleave', onLeave, {passive:true});
+        card.addEventListener('focus', () => {
+          hovering = true; mouseX = 0; mouseY = 0;
+          if (!rafId) rafId = requestAnimationFrame(loop);
+        });
+        card.addEventListener('blur', () => {
+          hovering = false; mouseX = 0; mouseY = 0;
+          if (!rafId) rafId = requestAnimationFrame(loop);
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
